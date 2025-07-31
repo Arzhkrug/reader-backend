@@ -1,12 +1,21 @@
+require('dotenv').config();
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+// require('./models/connection'); // à voir si on require ici ou dans la route directement
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
+const fileUpload = require('express-fileupload');
+app.use(fileUpload());
+
 var app = express();
+
+const cors = require('cors');
+app.use(cors());
 
 app.use(logger('dev'));
 app.use(express.json());

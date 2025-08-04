@@ -10,4 +10,12 @@ function checkBody(body, keys) {
   return isValid;
 }
 
-module.exports = { checkBody };
+function checkBodyPut(body, allowedFields) {
+
+  return allowedFields.some(field => {
+    return body[field] && body[field].toString().trim() !== '';
+  });
+  
+}
+
+module.exports = { checkBody, checkBodyPut };

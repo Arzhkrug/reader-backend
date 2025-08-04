@@ -9,8 +9,8 @@ var logger = require('morgan');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
-const fileUpload = require('express-fileupload');
-app.use(fileUpload());
+// const fileUpload = require('express-fileupload');
+// app.use(fileUpload());
 
 var app = express();
 

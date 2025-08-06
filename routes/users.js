@@ -15,7 +15,7 @@ router.post('/signup', (req, res) => {
   }
 
   // Vérifie si l'utilisateur n'a pas déjà été enregistré
-  User.findOne({ username: { $regex: new RegExp(req.body.username, 'i') } }).then(data => {
+  User.findOne({ email: { $regex: new RegExp(req.body.email, 'i') } }).then(data => {
     if (data === null) {
       const hash = bcrypt.hashSync(req.body.password, 10);
 
@@ -81,7 +81,7 @@ router.post('/signin', (req, res) => {
   }
 
    // Va récupérer l'utilisateur en BDD
-  User.findOne({ username: { $regex: new RegExp(req.body.username, 'i') } }).then(data => {
+  User.findOne({ email: { $regex: new RegExp(req.body.email, 'i') } }).then(data => {
     if (bcrypt.compareSync(req.body.password, data.password)) {
       res.json({ result: true, token: data.token, username: data.username, email: data.email, statut: data.statut, mode: data.mode, profilPicture: data.profilPicture });
     } else {

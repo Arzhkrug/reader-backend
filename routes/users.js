@@ -15,7 +15,7 @@ router.post('/signup', (req, res) => {
   }
 
   // Vérifie si l'utilisateur n'a pas déjà été enregistré
-  User.findOne({ username: { $regex: new RegExp(req.body.username, 'i') } }).then(data => {
+  User.findOne({ email: { $regex: new RegExp(req.body.email, 'i') } }).then(data => {
     if (data === null) {
       const hash = bcrypt.hashSync(req.body.password, 10);
 

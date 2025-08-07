@@ -3,26 +3,32 @@ const router = express.Router();
 const Book = require("../models/books");
 
 router.post("/", (req, res) => {
-  const { title, synopsis, author, genre } = req.body;
+  const { title, synopsis, author, genre, isbn, cover } = req.body;
 
-  const newBook = new Book({
-    title,
-    synopsis,
-    author,
-    genre,
-    note: null,
-    avis: null,
-  });
+  //vérifie les ISBN déjà présents pour éviter les doublons
+  Book.findOne({ isbn }).then((existingBook) => {
+    if (existingBook) {
+      return res.status(409).json({ error: "Livre déjà présent dans la DB." });
+    }
 
-  newBook
-    .save()
-    .then((savedBook) => {
-      res.json(savedBook);
-    })
-    .catch((error) => {
-      console.log("Erreur lors de l'ajout :", error.message);
-      res.status(500).json({ error: "Erreur serveur" });
+    const newBook = new Book({
+      title,
+      synopsis,
+      author,
+      isbn,
+      cover,
+      note: null,
+      avis: null,
     });
+
+    newBook
+      .save()
+      .then((savedBook) => res.json(savedBook))
+      .catch((err) => {
+        console.error("Erreur lors de l'ajout :", err.message);
+        res.status(500).json({ error: "Erreur serveur" });
+      });
+  });
 });
 
 module.exports = router;

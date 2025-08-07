@@ -18,7 +18,7 @@ router.post('/signup', (req, res) => {
   User.findOne({ email: { $regex: new RegExp(req.body.email, 'i') } }).then(data => {
     if (data === null) {
       const hash = bcrypt.hashSync(req.body.password, 10);
-
+console.log('tot')
       const newUser = new User({
         username: req.body.username,
         email: req.body.email,

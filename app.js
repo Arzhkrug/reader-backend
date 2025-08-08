@@ -29,4 +29,6 @@ app.use("/users", usersRouter);
 app.use("/userLibrary", userLibraryRouter);
 const booksRoutes = require("./routes/books");
 app.use("/books", booksRoutes);
+const userLibraryRoutes = require("./routes/userLibrary");
+app.use("/userLibrary", userLibraryRoutes);
 module.exports = app;

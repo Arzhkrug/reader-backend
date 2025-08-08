@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const UserLibrary = require("../models/userLibrary");
-const User = require("../models/users"); // ← Ajoute ça !
+const User = require("../models/users");
 
 router.post("/", (req, res) => {
   const { token, bookId, category, note, avis } = req.body;
@@ -20,7 +20,7 @@ router.post("/", (req, res) => {
         }
 
         const newEntry = new UserLibrary({
-          user: user._id, // 👈 Ici on met bien l’ObjectId attendu
+          user: user._id,
           book: bookId,
           category,
           note,
@@ -34,6 +34,34 @@ router.post("/", (req, res) => {
       }
     );
   });
+});
+router.get("/:token/:category", (req, res) => {
+  const token = req.params.token;
+  const category = req.params.category;
+
+  const validCategories = ["Livres", "BD", "Mangas"];
+  if (!validCategories.includes(category)) {
+    return res.status(400).json({ error: "Catégorie invalide" });
+  }
+
+  // Trouver l'utilisateur par token
+  User.findOne({ token })
+    .then((user) => {
+      if (!user) {
+        return res.json({ error: "Utilisateur non trouvé." });
+      }
+
+      // Trouver les livres dans UserLibrary pour cet utilisateur et cette catégorie
+      UserLibrary.find({ user: user._id, category })
+        .populate("book")
+        .then((userLibrary) => {
+          res.json(userLibrary);
+        });
+    })
+    .catch((err) => {
+      console.error(err);
+      res.json({ error: "Erreur serveur" });
+    });
 });
 
 module.exports = router;

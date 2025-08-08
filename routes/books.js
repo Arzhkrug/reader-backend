@@ -36,4 +36,18 @@ router.post("/", (req, res) => {
   });
 });
 
+router.get("/:id", (req, res) => {
+  const bookId = req.params.id;
+
+  Book.findById(bookId)
+    .then((book) => {
+      if (!book) return res.status(404).json({ error: "Livre non trouvé" });
+      res.json(book);
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).json({ error: "Erreur serveur" });
+    });
+});
+
 module.exports = router;

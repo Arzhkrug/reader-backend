@@ -8,6 +8,7 @@ require("./models/connection"); // à voir si on require ici ou dans la route di
 
 var indexRouter = require("./routes/index");
 var usersRouter = require("./routes/users");
+var userLibraryRouter = require("./routes/userLibrary");
 
 // const fileUpload = require('express-fileupload');
 // app.use(fileUpload());
@@ -25,6 +26,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", indexRouter);
 app.use("/users", usersRouter);
+app.use("/userLibrary", userLibraryRouter);
 const booksRoutes = require("./routes/books");
 app.use("/books", booksRoutes);
 module.exports = app;

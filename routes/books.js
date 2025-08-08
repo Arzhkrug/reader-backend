@@ -31,4 +31,26 @@ router.post("/", (req, res) => {
   });
 });
 
+// route GET pour récupérer tous les livres en BDD
+router.get("/", (req, res) => {
+  const { author, title } = req.query;
+
+  let filter = {};
+
+  if (author) {
+    filter.author = { $regex: author, $options: "i" };
+  }
+
+  if (title) {
+    filter.title = { $regex: title, $options: "i" };
+  }
+
+  Book.find(filter)
+  .then((books) => {
+    console.log("data reçue:", books);
+    res.json({ result: true, books: books });
+  });
+
+});
+
 module.exports = router;

@@ -5,8 +5,8 @@ const bookSchema = mongoose.Schema({
   synopsis: String,
   author: String,
   isbn: String,
-  note: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
-  avis: String,
+  rating: Number,
+  review: String,
   cover: String,
 });
 

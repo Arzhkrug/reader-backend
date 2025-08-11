@@ -4,7 +4,7 @@ var path = require("path");
 var cookieParser = require("cookie-parser");
 var logger = require("morgan");
 
-require("./models/connection"); // à voir si on require ici ou dans la route directement
+require("./models/connection"); 
 
 var indexRouter = require("./routes/index");
 var usersRouter = require("./routes/users");

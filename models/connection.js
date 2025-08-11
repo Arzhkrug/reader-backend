@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
-const connectionString = process.env.CONNECTION_STRING;
-// const connectionString = process.env.MY_CONNECTION_STRING;
+// const connectionString = process.env.CONNECTION_STRING;
+const connectionString = process.env.MY_CONNECTION_STRING;
 console.log("connectionString= ", connectionString);
 mongoose
   .connect(connectionString, { connectTimeoutMS: 2000 })

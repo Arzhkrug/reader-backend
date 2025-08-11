@@ -3,7 +3,7 @@ const router = express.Router();
 const Book = require("../models/books");
 
 router.post("/", (req, res) => {
-  const { title, synopsis, author, isbn, cover } = req.body;
+  const { title, synopsis, author, publishedDate, isbn, cover } = req.body;
   console.log(req.body);
   //vérifie les ISBN déjà présents pour éviter les doublons
   Book.findOne({ isbn }).then((existingBook) => {
@@ -17,6 +17,7 @@ router.post("/", (req, res) => {
       title,
       synopsis,
       author,
+      publishedDate,
       isbn,
       cover,
       note: null,
@@ -64,12 +65,10 @@ router.get("/", (req, res) => {
     filter.title = { $regex: title, $options: "i" };
   }
 
-  Book.find(filter)
-  .then((books) => {
+  Book.find(filter).then((books) => {
     console.log("data reçue:", books);
     res.json({ result: true, books: books });
   });
-
 });
 
 module.exports = router;

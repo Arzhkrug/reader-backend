@@ -1,4 +1,5 @@
 require("dotenv").config();
+require("./models/connection");
 var express = require("express");
 var path = require("path");
 var cookieParser = require("cookie-parser");
@@ -31,4 +32,6 @@ const booksRoutes = require("./routes/books");
 app.use("/books", booksRoutes);
 const userLibraryRoutes = require("./routes/userLibrary");
 app.use("/userLibrary", userLibraryRoutes);
+const reviewsRoutes = require("./routes/reviews");
+app.use("/reviews", reviewsRoutes);
 module.exports = app;

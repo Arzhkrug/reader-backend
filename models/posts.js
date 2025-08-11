@@ -1,8 +1,9 @@
 const mongoose = require("mongoose");
 
 const postSchema = mongoose.Schema({
-  author: String,
-  content: String,
+  authorUsername: String,
+  authorProfilePicture: String,
+  post: String,
   likes: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
   comments: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
   createdAt: Date,

@@ -21,6 +21,8 @@ router.post("/", (req, res) => {
 
     const newReview = new Review({
       author: user._id,
+      authorUsername: user.username,
+      authorProfilePicture: user.profilPicture || "",
       book: bookId,
       review,
       rating,
@@ -34,8 +36,7 @@ router.post("/", (req, res) => {
 });
 
 router.get("/:bookId", (req, res) => {
-  Review.find({ book: req.params.bookId }) // Populate and select specific fields to return (for security purposes)
-    .populate("author", "username")
+  Review.find({ book: req.params.bookId })
     .sort({ createdAt: "desc" })
     .then((reviews) => {
       let total = 0;

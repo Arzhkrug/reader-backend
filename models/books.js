@@ -4,6 +4,7 @@ const bookSchema = mongoose.Schema({
   title: String,
   synopsis: String,
   author: String,
+  publishedDate: String,
   isbn: String,
   rating: Number,
   review: String,

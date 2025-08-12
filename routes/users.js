@@ -124,37 +124,4 @@ router.delete("/:email", (req, res) => {
   });
 });
 
-// route pour créer un post
-router.post("/posts", (req, res) => {
-  const { token, author, content, likes, comments } = req.body;
-
-  User.findOne({ token }).then(user => {
-    if (!user) return res.json({ result: false, error: "User not found" });
-
-    new Post({
-      author,
-      content,
-      likes, 
-      comments, 
-      createdAt: new Date(),
-    })
-    .save()
-    .then(post => res.json({ result: true, post }));
-  });
-});
-
-// Route pour récupérer les posts de l'utilisateur à partir du token 
-router.get("/:token/posts", (req, res) => {
-  User.findOne({ token: req.params.token }).then(user => {
-    if (user) {
-      Post.find({ author: user._id }).then(posts => {
-        res.json({ result: true, posts });
-      });
-    } else {
-      res.json({ result: false, error: "User not found" });
-    }
-  });
-});
-
-
 module.exports = router;

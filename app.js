@@ -5,12 +5,14 @@ var path = require("path");
 var cookieParser = require("cookie-parser");
 var logger = require("morgan");
 
-require("./models/connection"); 
+require("./models/connection");
 
 var indexRouter = require("./routes/index");
 var usersRouter = require("./routes/users");
 var userLibraryRouter = require("./routes/userLibrary");
-
+var booksRouter = require("./routes/books");
+var reviewsRouter = require("./routes/reviews");
+var postsRouter = require("./routes/posts");
 // const fileUpload = require('express-fileupload');
 // app.use(fileUpload());
 
@@ -28,10 +30,8 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/", indexRouter);
 app.use("/users", usersRouter);
 app.use("/userLibrary", userLibraryRouter);
-const booksRoutes = require("./routes/books");
-app.use("/books", booksRoutes);
-const userLibraryRoutes = require("./routes/userLibrary");
-app.use("/userLibrary", userLibraryRoutes);
-const reviewsRoutes = require("./routes/reviews");
-app.use("/reviews", reviewsRoutes);
+app.use("/books", booksRouter);
+app.use("/reviews", reviewsRouter);
+app.use("/posts", postsRouter);
+
 module.exports = app;

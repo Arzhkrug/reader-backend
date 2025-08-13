@@ -2,7 +2,6 @@ var express = require("express");
 var router = express.Router();
 
 const User = require("../models/users");
-const Post = require("../models/posts");
 const { checkBody, checkBodyPut } = require("../modules/checkBody");
 const bcrypt = require("bcrypt");
 const uid2 = require("uid2");

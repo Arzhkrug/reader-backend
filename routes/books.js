@@ -51,7 +51,7 @@ router.get("/:id", (req, res) => {
     });
 });
 
-// route GET pour récupérer tous les livres en BDD
+// route GET pour récupérer tous les livres en BDD et qui va servir pour le composant Search Screen en front
 router.get("/", (req, res) => {
   const { author, title } = req.query;
 

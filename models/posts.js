@@ -7,7 +7,14 @@ const postSchema = mongoose.Schema({
   authorProfilePicture: String,
   content: String,
   likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "users" }],
-  comments: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
+   comments: [
+    {
+      author: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
+      authorUsername: String,
+      content: String,
+      createdAt:  Date,
+    }
+  ],
   createdAt: Date,
 });
 

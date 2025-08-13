@@ -8,9 +8,10 @@ router.post("/", (req, res) => {
   //vérifie les ISBN déjà présents pour éviter les doublons
   Book.findOne({ isbn }).then((existingBook) => {
     if (existingBook) {
-      return res
-        .status(409)
-        .json(console.log("Livre déjà présent dans la DB."));
+      return res.json({
+        error: "Livre déjà présent dans DB",
+        existingBookId: existingBook._id,
+      });
     }
 
     const newBook = new Book({

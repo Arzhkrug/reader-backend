@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const postSchema = mongoose.Schema({
   author: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
   authorUsername: String,
+  authorToken: String,
   authorProfilePicture: String,
   content: String,
   likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "users" }],

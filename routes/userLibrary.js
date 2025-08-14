@@ -80,4 +80,36 @@ router.get("/:category", (req, res) => {
       });
 });
 
+// route DELETE pour supprimer un livre d'une catégorie
+router.delete("/:token/:bookId/:category", (req, res) => {
+  const { token, bookId, category } = req.params;
+  let currentUser = null;
+
+  User.findOne({ token })
+    .then((user) => {
+      if (!user) return res.json({ result: false, error: "User not found" });
+      currentUser = user;
+      return UserLibrary.findOneAndDelete({
+        user: user._id,
+        book: bookId,
+        category, // "Livres" | "BD" | "Mangas"
+      });
+    })
+    .then((deletedDoc) => {
+      if (!deletedDoc) {
+        return res.json({
+          result: false,
+          error: "Book not found in this category",
+        });
+      }
+      return UserLibrary.find({ user: currentUser._id, category })
+        .populate("book")
+        .then((updatedList) => {
+          // on renvoie la liste mise à jour (même forme que votre GET)
+          res.json({ result: true, library: updatedList });
+        });
+    });
+});
+
 module.exports = router;
+

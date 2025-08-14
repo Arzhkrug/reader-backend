@@ -36,7 +36,7 @@ router.post("/", (req, res) => {
   });
 });
 
-// route GET pour récupérer tous les livres de chaque catégorie
+// route GET pour récupérer tous les livres de chaque catégorie par user
 
 router.get("/:token/:category", (req, res) => {
   const token = req.params.token;
@@ -60,6 +60,24 @@ router.get("/:token/:category", (req, res) => {
         res.json(userLibrary);
       });
   });
+});
+
+// route GET pour récupérer tous les livres de chaque catégorie (pour le compteur des livres en BDD)
+
+router.get("/:category", (req, res) => {
+  const category = req.params.category;
+
+  const validCategories = ["Livres", "BD", "Mangas"];
+  if (!validCategories.includes(category)) {
+    return res.status(400).json({ error: "Catégorie invalide" });
+  }
+
+    // Trouver les livres dans UserLibrary pour cette catégorie
+    UserLibrary.find({ category })
+      .populate("book")
+      .then((userLibrary) => {
+        res.json(userLibrary);
+      });
 });
 
 module.exports = router;

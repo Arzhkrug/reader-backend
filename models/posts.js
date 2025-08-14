@@ -5,6 +5,7 @@ const postSchema = mongoose.Schema({
   authorUsername: String,
   authorToken: String,
   authorProfilePicture: String,
+  authorStatut: String,
   content: String,
   likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "users" }],
    comments: [

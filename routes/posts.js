@@ -13,6 +13,7 @@ router.post("/", (req, res) => {
     new Post({
       author: user._id,
       authorUsername: user.username,
+      authorStatut: user.statut, 
       authorToken: user.token,
       authorProfilePicture: user.profilPicture || null,
       content: post,

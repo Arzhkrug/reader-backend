@@ -69,9 +69,6 @@ router.put("/update-avatar/:token", (req, res) => {
         message: "Avatar mis à jour",
       });
     })
-    .catch((err) => {
-      res.json({ result: false, error: err.message });
-    });
 });
 
 // Supprimer un post
@@ -87,7 +84,6 @@ router.delete("/:postId/:token", (req, res) => {
           return res.json({ result: false, error: "No post to delete" });
         res.json({ result: true });
       })
-      .catch((err) => res.json({ result: false, error: err.message }));
   });
 });
 

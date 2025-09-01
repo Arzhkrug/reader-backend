@@ -5,6 +5,7 @@ const User = require("../models/users");
 const Review = require("../models/review");
 const { checkBody } = require("../modules/checkBody");
 
+//Publier un avis sur un livre
 router.post("/", (req, res) => {
   const { token, bookId, rating, review } = req.body;
   console.log("reçu: ", req.body);
@@ -80,11 +81,12 @@ router.delete("/:bookId/:token", (req, res) => {
   User.findOne({ token }).then((user) => {
     if (!user) return res.json({ error: "User not found" });
 
-    Review.findOneAndDelete({ author: user._id, book: bookId })
-      .then((deleted) => {
+    Review.findOneAndDelete({ author: user._id, book: bookId }).then(
+      (deleted) => {
         if (!deleted) return res.json({ error: "No review to delete" });
         res.json({ result: true });
-      })
+      }
+    );
   });
 });
 

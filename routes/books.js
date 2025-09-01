@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const Book = require("../models/books");
 
+//Ajout d'un livre à la BDD
 router.post("/", (req, res) => {
   const { title, synopsis, author, publishedDate, isbn, cover } = req.body;
   console.log(req.body);
@@ -25,26 +26,24 @@ router.post("/", (req, res) => {
       avis: null,
     });
 
-    newBook
-      .save()
-      .then((savedBook) => {
-        console.log("data envoyées :", savedBook);
-        res.json(savedBook);
-      })
+    newBook.save().then((savedBook) => {
+      console.log("data envoyées :", savedBook);
+      res.json(savedBook);
+    });
   });
 });
 
+//Trouver un livre via ID
 router.get("/:id", (req, res) => {
   const bookId = req.params.id;
 
-  Book.findById(bookId)
-    .then((book) => {
-      if (!book) return res.status(404).json({ error: "Livre non trouvé" });
-      res.json(book);
-    })
+  Book.findById(bookId).then((book) => {
+    if (!book) return res.status(404).json({ error: "Livre non trouvé" });
+    res.json(book);
+  });
 });
 
-// route GET pour récupérer tous les livres en BDD et qui va servir pour le composant Search Screen en front
+// route GET pour récupérer tous les livres en BDD selon filtre de recherche
 router.get("/", (req, res) => {
   const { author, title } = req.query;
 
